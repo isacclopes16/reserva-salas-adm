@@ -746,41 +746,773 @@
       .room-card { flex: 1 1 calc(50% - 7px); }
       .stats-grid { grid-template-columns: repeat(4, 1fr); }
     }
+
+    /* ═══════════════════════════════════════════════════════
+       ADM SALAS — DESKTOP EXPERIENCE
+       Visual inspirado no conceito aprovado em 11/08/2026
+       ═══════════════════════════════════════════════════════ */
+    :root {
+      --navy: #27245f;
+      --navy-dark: #171943;
+      --navy-mid: #353374;
+      --green: #1bb24a;
+      --green-dark: #108c38;
+      --green-soft: #eaf8ed;
+      --lime: #a3ce3a;
+      --gold: #c6a969;
+      --gold-soft: #faf5e8;
+      --red: #e45454;
+      --red-dim: #fff0ef;
+      --yellow: #b78117;
+      --yellow-dim: #fff7e6;
+      --gray-50: #f7f8fb;
+      --gray-100: #eef0f4;
+      --gray-200: #dfe3ea;
+      --gray-400: #8a91a3;
+      --gray-600: #5f6678;
+      --gray-800: #20263a;
+      --orange: var(--green);
+      --orange-light: var(--green-dark);
+      --orange-dim: rgba(27, 178, 74, .10);
+      --radius-sm: 9px;
+      --radius-md: 14px;
+      --radius-lg: 18px;
+      --shadow-sm: 0 4px 14px rgba(39, 36, 95, .06);
+      --shadow-md: 0 12px 28px rgba(39, 36, 95, .10);
+      --shadow-lg: 0 20px 55px rgba(23, 25, 67, .20);
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      background: #fafbfc;
+      color: var(--gray-800);
+      overflow-x: hidden;
+    }
+    button, input, select, textarea { font: inherit; }
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 3px solid rgba(27, 178, 74, .22);
+      outline-offset: 2px;
+    }
+
+    .app-shell {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 200px minmax(0, 1fr);
+    }
+    .sidebar {
+      position: fixed;
+      inset: 0 auto 0 0;
+      width: 200px;
+      z-index: 150;
+      display: flex;
+      flex-direction: column;
+      padding: 28px 10px 20px;
+      color: white;
+      background:
+        radial-gradient(circle at 20% 12%, rgba(163, 206, 58, .08), transparent 23%),
+        linear-gradient(165deg, #1c204d 0%, #171943 100%);
+      box-shadow: 10px 0 35px rgba(23, 25, 67, .08);
+    }
+    .brand {
+      padding: 0 22px 28px;
+      border-bottom: 1px solid rgba(255, 255, 255, .09);
+      margin-bottom: 20px;
+    }
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+    .brand-symbol {
+      width: 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(163,206,58,.45);
+      border-radius: 10px;
+      color: var(--lime);
+      background: rgba(163,206,58,.08);
+      font-size: 20px;
+    }
+    .brand-title { color: white; font-size: 15px; font-weight: 700; line-height: 1.2; }
+    .brand-subtitle { margin-top: 3px; color: rgba(255,255,255,.52); font-size: 9px; text-transform: uppercase; letter-spacing: .8px; }
+
+    .nav-tabs {
+      position: static;
+      top: auto;
+      z-index: auto;
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      gap: 6px;
+      padding: 0;
+      overflow: visible;
+      border: 0;
+      background: transparent;
+    }
+    .nav-tab {
+      position: relative;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: none;
+      margin: 0;
+      padding: 13px 16px;
+      border: 0;
+      border-radius: 10px;
+      color: rgba(255,255,255,.72);
+      font-size: 13px;
+      font-weight: 500;
+      text-align: left;
+    }
+    .nav-tab:hover { color: white; background: rgba(255,255,255,.06); }
+    .nav-tab.active {
+      color: white;
+      background: linear-gradient(90deg, rgba(255,255,255,.12), rgba(255,255,255,.05));
+      border: 0;
+    }
+    .nav-tab.active::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 -10px;
+      width: 4px;
+      border-radius: 0 8px 8px 0;
+      background: var(--lime);
+    }
+    .nav-icon {
+      width: 22px;
+      height: 22px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,.88);
+      font-size: 17px;
+      font-weight: 300;
+    }
+    .sidebar-help {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 12px 16px 0;
+      color: rgba(255,255,255,.66);
+      font-size: 12px;
+    }
+    .help-dot {
+      width: 22px;
+      height: 22px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(255,255,255,.55);
+      border-radius: 50%;
+      color: white;
+      font-weight: 700;
+    }
+
+    .main-shell { grid-column: 2; min-width: 0; }
+    .topbar {
+      min-height: 150px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 30px 34px 24px;
+      border-bottom: 1px solid rgba(39,36,95,.06);
+      background: rgba(255,255,255,.92);
+      backdrop-filter: blur(14px);
+    }
+    .page-heading h1 {
+      color: #161f57;
+      font-size: clamp(30px, 3vw, 42px);
+      line-height: 1.08;
+      letter-spacing: -1.7px;
+      font-weight: 750;
+    }
+    .page-heading p {
+      position: relative;
+      margin-top: 10px;
+      padding-bottom: 22px;
+      color: #767d8f;
+      font-size: 15px;
+    }
+    .page-heading p::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 42px;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--gold);
+    }
+    .topbar-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 20px;
+      min-width: 430px;
+    }
+    .topbar-meta {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 18px;
+      color: #242b40;
+      font-size: 13px;
+    }
+    .today-label { font-weight: 500; white-space: nowrap; }
+    .notification {
+      position: relative;
+      width: 32px;
+      height: 32px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      color: var(--navy);
+      background: var(--gray-50);
+    }
+    .notification::after {
+      content: "";
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      width: 7px;
+      height: 7px;
+      border: 2px solid white;
+      border-radius: 50%;
+      background: var(--green);
+    }
+    .clock-chip {
+      min-width: 52px;
+      padding: 6px 9px;
+      border: 1px solid var(--gray-200);
+      border-radius: 20px;
+      color: var(--gray-600);
+      background: white;
+      font-variant-numeric: tabular-nums;
+      text-align: center;
+    }
+    .new-booking-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-width: 168px;
+      padding: 12px 20px;
+      border: 0;
+      border-radius: 9px;
+      color: white;
+      background: linear-gradient(135deg, #1bb24a, #10a341);
+      box-shadow: 0 8px 18px rgba(27,178,74,.18);
+      font-size: 14px;
+      font-weight: 650;
+      cursor: pointer;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .new-booking-btn:hover { transform: translateY(-1px); box-shadow: 0 11px 24px rgba(27,178,74,.24); }
+    .new-booking-btn .plus { font-size: 24px; line-height: .7; font-weight: 300; }
+
+    .workspace { padding: 20px 28px 34px; }
+    .view { display: none; padding: 0; }
+    .view.active { display: block; animation: viewIn .22s ease-out; }
+    @keyframes viewIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+    .overview-card {
+      position: relative;
+      min-height: 100px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 19px 22px;
+      overflow: hidden;
+      border: 1px solid #e9ebf0;
+      border-radius: 13px;
+      background: rgba(255,255,255,.96);
+      box-shadow: var(--shadow-sm);
+    }
+    .overview-card::after {
+      content: "";
+      position: absolute;
+      right: -20px;
+      top: -26px;
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(163,206,58,.10), transparent 68%);
+    }
+    .overview-icon {
+      width: 48px;
+      height: 48px;
+      flex: 0 0 48px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      color: var(--green-dark);
+      background: linear-gradient(145deg, #edf9ef, #d8f0d8);
+      font-size: 21px;
+    }
+    .overview-number {
+      color: var(--green-dark);
+      font-size: 31px;
+      line-height: 1;
+      font-weight: 750;
+      font-variant-numeric: tabular-nums;
+    }
+    .overview-label { margin-top: 6px; color: var(--gray-600); font-size: 12px; }
+
+    .dashboard-date-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+    .dashboard-date-row .section-title { margin: 0; font-size: 18px; }
+    .date-nav {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      margin: 0;
+    }
+    .date-nav-btn {
+      width: 32px;
+      height: 32px;
+      border: 1px solid var(--gray-200);
+      border-radius: 8px;
+      color: var(--navy);
+      background: white;
+      font-size: 19px;
+    }
+    .date-display {
+      min-width: 140px;
+      padding: 8px 13px;
+      border: 1px solid var(--gray-200);
+      border-radius: 8px;
+      color: var(--navy);
+      background: white;
+      font-size: 12px;
+      text-align: center;
+    }
+
+    .rooms-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+    .room-card {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid #e5e8ee;
+      border-radius: 12px;
+      background: white;
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      transition: transform .2s, box-shadow .2s, border-color .2s;
+    }
+    .room-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(198,169,105,.65);
+      box-shadow: var(--shadow-md);
+    }
+    .room-visual {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 2.35 / 1;
+      overflow: hidden;
+      background-image:
+        linear-gradient(180deg, transparent 52%, rgba(23,25,67,.14)),
+        url('./adm-rooms-reference.png');
+      background-size: 100% 100%, 522.5% auto;
+      background-repeat: no-repeat;
+    }
+    .room-visual-rh { background-position: center, 16.9% 37.4%; }
+    .room-visual-treinamento { background-position: center, 42.4% 37.4%; }
+    .room-visual-concordia { background-position: center, 68% 37.4%; }
+    .room-visual-pe { background-position: center, 93.3% 37.4%; }
+    .capacity-pill {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 9px;
+      border: 1px solid rgba(255,255,255,.72);
+      border-radius: 20px;
+      color: #24273d;
+      background: rgba(255,255,255,.90);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 2px 8px rgba(23,25,67,.08);
+      font-size: 11px;
+      font-weight: 650;
+    }
+    .room-card-header {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 13px 5px;
+      background: white;
+    }
+    .room-icon { display: none; }
+    .room-info h2 { color: #171f55; font-size: 15px; font-weight: 700; line-height: 1.25; }
+    .room-info p { margin-top: 4px; color: var(--gray-400); font-size: 10px; line-height: 1.35; }
+    .room-status-badge {
+      margin: 0;
+      padding: 5px 9px;
+      border-radius: 7px;
+      font-size: 9px;
+      font-weight: 650;
+      white-space: nowrap;
+    }
+    .status-free { color: #168038; background: #e8f6e9; }
+    .status-busy { color: #c94040; background: #fff0ef; }
+    .room-card-body { flex: 1; padding: 8px 13px 10px; }
+    .next-availability { color: var(--gray-600); font-size: 10px; }
+    .next-availability strong { color: var(--navy); font-weight: 650; }
+    .slot-summary { display: flex; gap: 5px; margin-top: 8px; overflow: hidden; }
+    .slot-chip { padding: 3px 7px; border-radius: 6px; font-size: 9px; }
+    .room-card-footer {
+      padding: 9px 13px;
+      border-top: 1px solid #eef0f3;
+      background: #fcfcfd;
+    }
+    .occupancy-bar-wrap { width: 58%; font-size: 9px; }
+    .occupancy-bar { width: 100%; height: 3px; }
+    .occupancy-fill { background: linear-gradient(90deg, var(--green), var(--lime)); }
+    .btn-reserve { padding: 7px 12px; border-radius: 7px; background: var(--green); font-size: 10px; }
+
+    .dashboard-lower {
+      display: grid;
+      grid-template-columns: minmax(0, 2.2fr) minmax(260px, .85fr);
+      gap: 18px;
+    }
+    .agenda-card,
+    .upcoming-card {
+      min-width: 0;
+      border: 1px solid #e5e8ee;
+      border-radius: 12px;
+      background: white;
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+    .panel-heading {
+      min-height: 62px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 15px 18px;
+      border-bottom: 1px solid #e9ebf0;
+    }
+    .panel-heading h2 { color: #171f55; font-size: 16px; font-weight: 700; }
+    .calendar-hint { margin-top: 4px; color: var(--gray-400); font-size: 9px; line-height: 1.4; }
+    .hint-mobile { display: none; }
+    .view-switch { display: flex; padding: 3px; border-radius: 8px; background: #f3f4f7; }
+    .view-switch span { padding: 6px 10px; border-radius: 6px; color: var(--gray-600); font-size: 10px; }
+    .view-switch .active { color: white; background: var(--green); }
+    .agenda-timeline { min-width: 710px; }
+    .timeline-scroll { overflow-x: auto; }
+    .timeline-scale,
+    .timeline-row {
+      display: grid;
+      grid-template-columns: 150px minmax(560px, 1fr);
+    }
+    .timeline-scale { min-height: 38px; align-items: end; border-bottom: 1px solid #eef0f3; }
+    .timeline-hours {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      padding: 0 12px 9px;
+      color: var(--gray-600);
+      font-size: 9px;
+      font-variant-numeric: tabular-nums;
+    }
+    .timeline-hours span:last-child { text-align: right; }
+    .timeline-room {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 14px;
+      border-right: 1px solid #eef0f3;
+      color: #242a40;
+      font-size: 10px;
+      font-weight: 600;
+    }
+    .room-color { width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
+    .timeline-row { min-height: 54px; border-bottom: 1px solid #eef0f3; }
+    .timeline-row:last-child { border-bottom: 0; }
+    .timeline-track {
+      position: relative;
+      margin: 0 12px;
+      background-image: repeating-linear-gradient(90deg, #eef0f3 0 1px, transparent 1px 10%);
+      cursor: crosshair;
+      touch-action: manipulation;
+      transition: background-color .16s ease;
+    }
+    .timeline-track:hover { background-color: rgba(27,178,74,.025); }
+    .timeline-event {
+      position: absolute;
+      top: 9px;
+      height: 36px;
+      min-width: 54px;
+      padding: 5px 7px;
+      overflow: hidden;
+      border: 1px solid #bfe1c7;
+      border-radius: 6px;
+      color: #147233;
+      background: #eaf6eb;
+      font-size: 8px;
+      line-height: 1.3;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      cursor: not-allowed;
+    }
+    .timeline-event.concordia { color: #9c6d12; border-color: #efd8a4; background: #fff7e8; }
+    .timeline-event.pe { color: #bd4343; border-color: #f2c5c2; background: #fff0ef; }
+    .timeline-event strong { display: block; font-size: 8px; }
+
+    .upcoming-list { padding: 4px 18px 10px; }
+    .upcoming-item {
+      display: grid;
+      grid-template-columns: 65px 1fr;
+      gap: 12px;
+      padding: 15px 0;
+      border-bottom: 1px solid #eceef2;
+    }
+    .upcoming-item:last-child { border: 0; }
+    .upcoming-time {
+      padding-left: 10px;
+      border-left: 3px solid var(--green);
+      color: var(--green-dark);
+      font-size: 11px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    .upcoming-time span { display: block; margin-top: 5px; color: var(--gray-400); font-size: 9px; font-weight: 500; }
+    .upcoming-details strong { display: block; color: #171f55; font-size: 11px; }
+    .upcoming-details p { margin-top: 4px; color: var(--gray-600); font-size: 9px; line-height: 1.4; }
+    .upcoming-details small { display: block; margin-top: 5px; color: var(--gray-400); font-size: 8px; }
+    .upcoming-empty { padding: 28px 18px; color: var(--gray-400); font-size: 11px; text-align: center; }
+
+    .section-title { color: #171f55; font-size: 22px; font-weight: 750; }
+    .form-card {
+      border: 1px solid #e5e8ee;
+      border-radius: 13px;
+      background: white;
+      box-shadow: var(--shadow-sm);
+    }
+    .booking-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(360px, .9fr); gap: 18px; align-items: start; }
+    .booking-column { min-width: 0; }
+    #view-agendar.active {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(360px, .95fr);
+      gap: 14px 18px;
+      align-items: start;
+    }
+    #view-agendar > .section-title { grid-column: 1 / -1; }
+    #view-agendar > .form-card:nth-of-type(1) { grid-column: 1; grid-row: 2 / span 3; }
+    #view-agendar > .form-card:nth-of-type(2) { grid-column: 2; grid-row: 2; }
+    #view-agendar > .form-card:nth-of-type(3) { grid-column: 2; grid-row: 3; }
+    #view-agendar > .booking-conflict-alert { grid-column: 2; grid-row: 4; }
+    #view-agendar > .btn-primary { grid-column: 2; grid-row: 5; }
+    .form-label { color: var(--gray-600); font-size: 10px; }
+    .form-input, .form-select, .form-textarea { border-width: 1px; border-color: var(--gray-200); font-size: 13px; }
+    .form-input:focus, .form-select:focus, .form-textarea:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(27,178,74,.08); }
+    .time-grid { grid-template-columns: repeat(4, 1fr); }
+    .time-cell.available:hover { color: var(--green-dark); border-color: var(--green); background: var(--green-soft); }
+    .time-cell.selected-start, .time-cell.selected-end { background: var(--green); border-color: var(--green); }
+    .time-cell.selected-range { color: var(--green-dark); border-color: var(--green); background: var(--green-soft); }
+    .legend-sel { background: var(--green); }
+    .rec-btn.active { background: var(--navy); border-color: var(--navy); }
+    .btn-primary { background: linear-gradient(135deg, var(--green), var(--green-dark)); border-radius: 10px; box-shadow: 0 8px 18px rgba(27,178,74,.16); }
+    .btn-primary:hover { background: linear-gradient(135deg, #20bc51, #0c9238); }
+    .btn-secondary { color: var(--navy); border-color: var(--navy); }
+    .booking-conflict-alert {
+      display: none;
+      margin: 0 0 14px;
+      padding: 13px 14px;
+      border: 1px solid #f0c5c1;
+      border-radius: 10px;
+      color: #a83838;
+      background: #fff4f2;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+    .booking-conflict-alert.show { display: block; }
+    .booking-conflict-alert strong { display: block; margin-bottom: 3px; }
+
+    .filter-chip.active { color: white; border-color: var(--navy); background: var(--navy); }
+    .reservation-item { border: 1px solid #e5e8ee; border-left: 4px solid var(--gold); box-shadow: var(--shadow-sm); }
+    .reservation-item.today { border-left-color: var(--green); }
+    .res-room { color: var(--green-dark); }
+    .stats-grid { gap: 14px; }
+    .stat-card { border: 1px solid #e5e8ee; box-shadow: var(--shadow-sm); text-align: left; }
+    .stat-number { color: var(--green-dark); }
+    .modal-overlay { align-items: center; padding: 18px; }
+    .modal { max-width: 520px; border-radius: 18px; }
+    .toast { max-width: calc(100vw - 28px); white-space: normal; text-align: center; }
+
+    @media (max-width: 1250px) {
+      .overview-grid, .rooms-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .topbar-actions { min-width: 390px; }
+      .dashboard-lower { grid-template-columns: 1fr; }
+      .upcoming-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+      .upcoming-item { grid-template-columns: 56px 1fr; border-bottom: 0; }
+    }
+
+    @media (max-width: 900px) {
+      .app-shell { grid-template-columns: 78px minmax(0, 1fr); }
+      .sidebar { width: 78px; padding-inline: 9px; }
+      .brand { padding: 0 5px 24px; text-align: center; }
+      .brand-lockup { justify-content: center; }
+      .brand-title, .brand-subtitle, .nav-label, .sidebar-help span:last-child { display: none; }
+      .brand-symbol { width: 34px; height: 34px; }
+      .nav-tab { justify-content: center; padding-inline: 10px; }
+      .topbar { padding-inline: 22px; }
+      .topbar-actions { min-width: auto; }
+      .today-label { display: none; }
+      .workspace { padding-inline: 20px; }
+      .booking-layout { grid-template-columns: 1fr; }
+      #view-agendar.active { display: block; }
+      #view-agendar > * { margin-bottom: 14px; }
+    }
+
+    @media (max-width: 680px) {
+      body { padding-bottom: 72px; }
+      .app-shell { display: block; }
+      .sidebar {
+        inset: auto 0 0;
+        width: 100%;
+        height: 66px;
+        display: block;
+        padding: 7px 8px;
+        box-shadow: 0 -8px 24px rgba(23,25,67,.14);
+      }
+      .brand, .sidebar-help { display: none; }
+      .nav-tabs { flex-direction: row; gap: 4px; }
+      .nav-tab { flex: 1; flex-direction: column; gap: 2px; padding: 5px 2px; font-size: 8px; border-radius: 8px; }
+      .nav-label { display: block; }
+      .nav-icon { height: 20px; font-size: 15px; }
+      .nav-tab.active::before { inset: auto 18% -7px; width: 64%; height: 3px; border-radius: 4px 4px 0 0; }
+      .main-shell { min-width: 0; }
+      .topbar { min-height: 124px; padding: 22px 18px 18px; }
+      .page-heading h1 { font-size: 27px; letter-spacing: -1px; }
+      .page-heading p { max-width: 210px; font-size: 12px; }
+      .topbar-actions { gap: 12px; }
+      .topbar-meta { gap: 8px; }
+      .notification { display: none; }
+      .new-booking-btn { min-width: 44px; width: 44px; height: 42px; padding: 0; }
+      .new-booking-btn .button-label { display: none; }
+      .workspace { padding: 16px 14px 24px; }
+      .overview-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .overview-card { min-height: 84px; padding: 13px; gap: 10px; }
+      .overview-icon { width: 38px; height: 38px; flex-basis: 38px; font-size: 17px; }
+      .overview-number { font-size: 24px; }
+      .overview-label { font-size: 9px; }
+      .dashboard-date-row { align-items: flex-start; flex-direction: column; }
+      .date-nav { width: 100%; justify-content: space-between; }
+      .rooms-grid { grid-template-columns: 1fr; gap: 12px; }
+      .room-card { flex: none; }
+      .dashboard-lower { gap: 12px; }
+      .upcoming-list { display: block; }
+      .upcoming-item { border-bottom: 1px solid #eceef2; }
+      .panel-heading { min-height: 56px; padding: 13px 14px; }
+      .hint-desktop { display: none; }
+      .hint-mobile { display: inline; }
+      .calendar-hint { font-size: 8px; }
+      .time-grid { grid-template-columns: repeat(3, 1fr); }
+      .form-card { padding: 16px; }
+      .booking-layout { gap: 12px; }
+      .toast { bottom: 82px; }
+    }
   </style>
 </head>
 <body>
 
-<!-- HEADER -->
-<div class="header">
-  <div class="header-top">
-    <div class="logo-wrap">
-      <!-- ADM Logo SVG -->
-      <svg class="logo-svg" viewBox="0 0 80 28" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <text x="4" y="22" font-family="Arial Black, sans-serif" font-weight="900" font-size="22" fill="#002060">ADM</text>
-      </svg>
+<div class="app-shell">
+  <aside class="sidebar" aria-label="Navegação principal">
+    <div class="brand">
+      <div class="brand-lockup">
+        <span class="brand-symbol" aria-hidden="true">▦</span>
+        <div><div class="brand-title">Gestão de Salas</div><div class="brand-subtitle">Porto Franco</div></div>
+      </div>
     </div>
-    <div class="header-text">
-      <h1>Reserva de Salas</h1>
-      <p>Porto Franco · Maranhão</p>
-    </div>
-    <span class="header-badge" id="live-time">--:--</span>
-  </div>
-</div>
 
-<!-- NAV TABS -->
-<div class="nav-tabs">
-  <button class="nav-tab active" onclick="switchTab('salas')">🏢 Salas</button>
-  <button class="nav-tab" onclick="switchTab('agendar')">➕ Agendar</button>
-  <button class="nav-tab" onclick="switchTab('agenda')">📋 Agenda</button>
-  <button class="nav-tab" onclick="switchTab('painel')">📊 Painel</button>
-</div>
+    <nav class="nav-tabs">
+      <button class="nav-tab active" onclick="switchTab('salas')" aria-label="Visão geral">
+        <span class="nav-icon">⌂</span><span class="nav-label">Visão geral</span>
+      </button>
+      <button class="nav-tab" onclick="switchTab('agendar')" aria-label="Nova reserva">
+        <span class="nav-icon">＋</span><span class="nav-label">Nova reserva</span>
+      </button>
+      <button class="nav-tab" onclick="switchTab('agenda')" aria-label="Reservas">
+        <span class="nav-icon">▦</span><span class="nav-label">Reservas</span>
+      </button>
+      <button class="nav-tab" onclick="switchTab('painel')" aria-label="Relatórios">
+        <span class="nav-icon">▥</span><span class="nav-label">Relatórios</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-help"><span class="help-dot">?</span><span>Ajuda</span></div>
+  </aside>
+
+  <main class="main-shell">
+    <header class="topbar">
+      <div class="page-heading">
+        <h1 id="page-title">Gerenciamento de Salas</h1>
+        <p id="page-subtitle">Organize seus espaços com praticidade</p>
+      </div>
+      <div class="topbar-actions">
+        <div class="topbar-meta">
+          <span class="today-label" id="current-date">11 de agosto de 2026</span>
+          <span class="clock-chip" id="live-time">--:--</span>
+          <span class="notification" aria-label="Notificações">♢</span>
+        </div>
+        <button class="new-booking-btn" onclick="switchTab('agendar')">
+          <span class="plus">＋</span><span class="button-label">Nova reserva</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="workspace">
 
 <!-- ══════════════ VIEW: SALAS ══════════════ -->
 <div class="view active" id="view-salas">
-  <div class="date-nav">
-    <button class="date-nav-btn" onclick="changeDate(-1)">‹</button>
-    <span class="date-display" id="date-display">Hoje</span>
-    <button class="date-nav-btn" onclick="changeDate(1)">›</button>
+  <section class="overview-grid" aria-label="Resumo das salas">
+    <article class="overview-card">
+      <div class="overview-icon">▣</div>
+      <div><div class="overview-number">4</div><div class="overview-label">Salas</div></div>
+    </article>
+    <article class="overview-card">
+      <div class="overview-icon">◉</div>
+      <div><div class="overview-number" id="overview-available">–</div><div class="overview-label">Disponíveis agora</div></div>
+    </article>
+    <article class="overview-card">
+      <div class="overview-icon">▦</div>
+      <div><div class="overview-number" id="overview-today">–</div><div class="overview-label">Reservas hoje</div></div>
+    </article>
+    <article class="overview-card">
+      <div class="overview-icon">◔</div>
+      <div><div class="overview-number" id="overview-occupancy">–</div><div class="overview-label">Ocupação do dia</div></div>
+    </article>
+  </section>
+
+  <div class="dashboard-date-row">
+    <h2 class="section-title">Salas e disponibilidade</h2>
+    <div class="date-nav">
+      <button class="date-nav-btn" onclick="changeDate(-1)" aria-label="Dia anterior">‹</button>
+      <span class="date-display" id="date-display">Hoje</span>
+      <button class="date-nav-btn" onclick="changeDate(1)" aria-label="Próximo dia">›</button>
+    </div>
   </div>
   <div class="rooms-grid" id="rooms-grid">
     <!-- cards injected by JS -->
@@ -789,6 +1521,29 @@
       Carregando...
     </div>
   </div>
+
+  <section class="dashboard-lower">
+    <article class="agenda-card">
+      <div class="panel-heading">
+        <div>
+          <h2>Agenda do dia</h2>
+          <p class="calendar-hint"><span class="hint-desktop">Duplo clique em um espaço livre para reservar</span><span class="hint-mobile">Toque duas vezes em um espaço livre para reservar</span></p>
+        </div>
+        <div class="view-switch" aria-label="Período da agenda"><span class="active">Hoje</span><span>Semana</span><span>Mês</span></div>
+      </div>
+      <div class="timeline-scroll">
+        <div class="agenda-timeline" id="agenda-timeline">
+          <div class="upcoming-empty">Carregando a agenda...</div>
+        </div>
+      </div>
+    </article>
+    <aside class="upcoming-card">
+      <div class="panel-heading"><h2>Próximas reservas</h2><span style="color:var(--gold)">▦</span></div>
+      <div class="upcoming-list" id="upcoming-list">
+        <div class="upcoming-empty">Carregando reservas...</div>
+      </div>
+    </aside>
+  </section>
 </div>
 
 <!-- ══════════════ VIEW: AGENDAR ══════════════ -->
@@ -803,7 +1558,7 @@
         <option value="pe">Sala PE</option>
         <option value="concordia">Sala Concórdia</option>
         <option value="rh">Sala RH</option>
-        <option value="treinamento">Sala Treinamentos</option>
+        <option value="treinamento">Sala de Treinamentos</option>
       </select>
     </div>
     <div class="form-group">
@@ -859,6 +1614,8 @@
     </div>
   </div>
 
+  <div class="booking-conflict-alert" id="booking-conflict-alert" role="alert" aria-live="assertive"></div>
+
   <button class="btn-primary" id="btn-submit-booking" onclick="submitBooking()">
     Confirmar Reserva
   </button>
@@ -873,6 +1630,7 @@
     <button class="filter-chip" onclick="filterReservations('pe',this)">Sala PE</button>
     <button class="filter-chip" onclick="filterReservations('concordia',this)">Sala Concórdia</button>
     <button class="filter-chip" onclick="filterReservations('rh',this)">Sala RH</button>
+    <button class="filter-chip" onclick="filterReservations('treinamento',this)">Sala de Treinamentos</button>
   </div>
   <div class="reservations-list" id="reservations-list">
     <div style="text-align:center;padding:30px;color:var(--gray-400);">
@@ -899,6 +1657,10 @@
     <div class="time-grid-label" style="margin-bottom:10px;">Horários mais reservados</div>
     <div id="peak-hours"></div>
   </div>
+</div>
+
+    </div>
+  </main>
 </div>
 
 <!-- ══════════════ VIEW: CONFIG ══════════════ -->
@@ -945,10 +1707,10 @@
 // ──────────────────────────────
 const ADMIN_PASSWORD = 'Isacc2026';
 const ROOMS = {
-  pe:          { name: 'Sala PE',            icon: '🏭', cap: 'Reuniões de PCP / Produção' },
-  concordia:   { name: 'Sala Concórdia',     icon: '🤝', cap: 'Reuniões Gerais / Diretoria' },
-  rh:          { name: 'Sala RH',            icon: '👥', cap: 'Recursos Humanos' },
-  treinamento: { name: 'Sala Treinamentos',  icon: '🎓', cap: 'Capacitações e Treinamentos' }
+  rh:          { name: 'Sala RH',                icon: '👥', cap: 'Recursos Humanos',                capacity: 8 },
+  treinamento: { name: 'Sala de Treinamentos',  icon: '🎓', cap: 'Capacitações e treinamentos',      capacity: 20 },
+  concordia:   { name: 'Concórdia',              icon: '🤝', cap: 'Reuniões gerais e diretoria',      capacity: 12 },
+  pe:          { name: 'PE',                     icon: '🏭', cap: 'Reuniões de PCP e produção',       capacity: 6 }
 };
 const HOURS = [
   '07:00','07:30','08:00','08:30','09:00','09:30',
@@ -976,6 +1738,7 @@ let cancelGroupId = null;
 let allReservations = [];
 let activeFilter = 'all';
 let timeGridOccupied = [];
+let lastTimelineTap = { key: '', at: 0 };
 
 // ──────────────────────────────
 // INIT
@@ -1005,10 +1768,23 @@ function updateClock() {
   const now = new Date();
   document.getElementById('live-time').textContent =
     now.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+  const dateEl = document.getElementById('current-date');
+  if (dateEl) {
+    dateEl.textContent = now.toLocaleDateString('pt-BR', {
+      day: '2-digit', month: 'long', year: 'numeric'
+    });
+  }
 }
 
 function getTodayString() {
-  return new Date().toISOString().split('T')[0];
+  return dateToLocalISO(new Date());
+}
+
+function dateToLocalISO(date) {
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, '0');
+  const d = String(date.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
 }
 
 function formatDateBR(dateStr) {
@@ -1053,7 +1829,7 @@ async function sbFetch(path, options = {}) {
 
 async function getReservationsByDateRoom(sala, data) {
   const { data: rows, error } = await sbFetch(
-    `reservas?sala=eq.${sala}&data=eq.${data}&status=eq.ativa&order=hora_inicio.asc`
+    `reservas?sala=eq.${encodeURIComponent(sala)}&data=eq.${encodeURIComponent(data)}&status=eq.ativa&order=hora_inicio.asc`
   );
   return error ? [] : (rows || []);
 }
@@ -1061,9 +1837,7 @@ async function getReservationsByDateRoom(sala, data) {
 async function getAllReservations(filter) {
   let path = 'reservas?order=data.asc,hora_inicio.asc';
   if (filter === 'today') path += `&data=eq.${getTodayString()}`;
-  else if (filter === 'pe') path += `&sala=eq.pe`;
-  else if (filter === 'concordia') path += `&sala=eq.concordia`;
-  else if (filter === 'rh') path += `&sala=eq.rh`;
+  else if (ROOMS[filter]) path += `&sala=eq.${encodeURIComponent(filter)}`;
   path += '&status=eq.ativa';
   const { data: rows, error } = await sbFetch(path);
   return error ? [] : (rows || []);
@@ -1073,6 +1847,13 @@ async function insertReservation(payload) {
   return await sbFetch('reservas', {
     method: 'POST',
     body: JSON.stringify(payload)
+  });
+}
+
+async function insertReservations(payloads) {
+  return await sbFetch('reservas', {
+    method: 'POST',
+    body: JSON.stringify(payloads)
   });
 }
 
@@ -1100,6 +1881,16 @@ function switchTab(tab) {
   const tabs = ['salas','agendar','agenda','painel'];
   const idx = tabs.indexOf(tab);
   document.querySelectorAll('.nav-tab')[idx].classList.add('active');
+  const headings = {
+    salas: ['Gerenciamento de Salas', 'Organize seus espaços com praticidade'],
+    agendar: ['Nova reserva', 'Escolha uma sala e encontre o melhor horário'],
+    agenda: ['Reservas', 'Consulte e gerencie os próximos encontros'],
+    painel: ['Relatórios de ocupação', 'Acompanhe o uso dos espaços corporativos']
+  };
+  if (headings[tab]) {
+    document.getElementById('page-title').textContent = headings[tab][0];
+    document.getElementById('page-subtitle').textContent = headings[tab][1];
+  }
   if (tab === 'agenda') loadReservations();
   if (tab === 'painel') loadStats();
   if (tab === 'salas') loadRoomsView();
@@ -1118,7 +1909,7 @@ function changeDate(delta) {
 }
 function updateDateDisplay() {
   const today = getTodayString();
-  const ds = selectedDate.toISOString().split('T')[0];
+  const ds = dateToLocalISO(selectedDate);
   if (ds === today) {
     document.getElementById('date-display').textContent = 'Hoje, ' + formatDateBR(ds);
   } else {
@@ -1131,100 +1922,254 @@ function updateDateDisplay() {
 // ──────────────────────────────
 async function loadRoomsView() {
   const grid = document.getElementById('rooms-grid');
-  const dateStr = selectedDate.toISOString().split('T')[0];
+  const dateStr = dateToLocalISO(selectedDate);
   const day = new Date(dateStr + 'T12:00:00').getDay();
   if (day === 0 || day === 6) {
     grid.innerHTML = `<div class="empty-state"><div class="emoji">🌅</div><p>Fim de semana – sem reservas disponíveis.</p></div>`;
+    renderDashboardOverview({}, dateStr);
     return;
   }
   grid.innerHTML = `<div style="text-align:center;padding:30px;color:var(--gray-400);">
     <span class="loading-spinner" style="border-color:var(--gray-200);border-top-color:var(--navy);"></span> Carregando...
   </div>`;
-  let html = '';
-  for (const [key, room] of Object.entries(ROOMS)) {
-    let occupied = [];
-    if (sbClient) {
-      occupied = await getReservationsByDateRoom(key, dateStr);
-    }
-    const occupiedSlots = occupied.map(r => r.hora_inicio.slice(0,5));
-    const nowHour = new Date().getHours();
-    const nowMin = new Date().getMinutes();
-    const isToday = dateStr === getTodayString();
-    const currentSlot = isToday ? `${String(nowHour).padStart(2,'0')}:00` : null;
-    const isOccupiedNow = currentSlot && occupiedSlots.some(s => {
-      const occ = occupied.find(r => r.hora_inicio.slice(0,5) === s);
-      if (!occ) return false;
-      return s <= currentSlot && occ.hora_fim.slice(0,5) > currentSlot;
-    });
-    const occupancyPct = Math.round((occupiedSlots.length / 10) * 100);
-    const nextFree = HOURS.slice(0,-1).filter(h => !occupiedSlots.includes(h)).slice(0,3);
-    const nextBusy = occupiedSlots.slice(0,3);
-
-    html += `
-    <div class="room-card" onclick="goBook('${key}')">
-      <div class="room-card-header">
-        <div class="room-icon">${room.icon}</div>
-        <div class="room-info">
-          <h2>${room.name}</h2>
-          <p>${room.cap}</p>
-        </div>
-        <span class="room-status-badge ${isOccupiedNow ? 'status-busy' : 'status-free'}">
-          ${isOccupiedNow ? '🔴 Ocupada' : '🟢 Livre'}
-        </span>
-      </div>
-      <div class="room-card-body">
-        <div class="time-grid-label" style="font-size:11px;margin-bottom:6px;">Próximos horários livres</div>
-        <div class="next-slots">
-          ${nextFree.length ? nextFree.map(h => `<span class="slot-chip">${h}</span>`).join('') : '<span style="font-size:12px;color:var(--gray-400);">Sem horários disponíveis</span>'}
-        </div>
-        ${nextBusy.length ? `
-        <div class="time-grid-label" style="font-size:11px;margin-bottom:6px;margin-top:8px;">Horários ocupados</div>
-        <div class="next-slots">
-          ${nextBusy.map(h => {
-            const res = occupied.find(r => r.hora_inicio.slice(0,5) === h);
-            return `<span class="slot-chip occupied" title="${res ? res.responsavel + ': ' + res.titulo : ''}">${h}</span>`;
-          }).join('')}
-        </div>` : ''}
-      </div>
-      <div class="room-card-footer">
-        <div class="occupancy-bar-wrap">
-          Ocupação: ${occupancyPct}%
-          <div class="occupancy-bar"><div class="occupancy-fill" style="width:${occupancyPct}%"></div></div>
-        </div>
-        <button class="btn-reserve" onclick="event.stopPropagation();goBook('${key}')">Reservar</button>
-      </div>
-    </div>`;
-  }
-  grid.innerHTML = html || `<div class="empty-state"><div class="emoji">🏢</div><p>Nenhuma sala disponível.</p></div>`;
+  const roomKeys = Object.keys(ROOMS);
+  const rows = await Promise.all(roomKeys.map(async key => {
+    const reservations = sbClient ? await getReservationsByDateRoom(key, dateStr) : [];
+    return [key, reservations];
+  }));
+  const byRoom = Object.fromEntries(rows);
+  renderRoomsFromData(byRoom, dateStr);
+  renderDashboardOverview(byRoom, dateStr);
 }
 
 function renderRoomsOffline() {
+  const empty = Object.fromEntries(Object.keys(ROOMS).map(key => [key, []]));
+  renderRoomsFromData(empty, dateToLocalISO(selectedDate));
+  renderDashboardOverview(empty, dateToLocalISO(selectedDate));
+}
+
+function escapeHtml(value) {
+  return String(value ?? '')
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&#039;');
+}
+
+function reservationOverlaps(start, end, reservation) {
+  const existingStart = timeToMinutes(String(reservation.hora_inicio).slice(0, 5));
+  const existingEnd = timeToMinutes(String(reservation.hora_fim).slice(0, 5));
+  return timeToMinutes(start) < existingEnd && timeToMinutes(end) > existingStart;
+}
+
+function reservationContainsTime(time, reservation) {
+  const point = timeToMinutes(time);
+  const existingStart = timeToMinutes(String(reservation.hora_inicio).slice(0, 5));
+  const existingEnd = timeToMinutes(String(reservation.hora_fim).slice(0, 5));
+  return existingStart <= point && point < existingEnd;
+}
+
+function slotReservation(slot, reservations) {
+  return reservations.find(reservation => reservationOverlaps(slot, addHalfHour(slot), reservation));
+}
+
+function occupiedMinutes(reservations) {
+  return HOURS.slice(0, -1).reduce((total, slot) => total + (slotReservation(slot, reservations) ? 30 : 0), 0);
+}
+
+function renderRoomsFromData(byRoom, dateStr) {
   const grid = document.getElementById('rooms-grid');
+  const now = new Date();
+  const nowTime = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+  const isToday = dateStr === getTodayString();
   let html = '';
+
   for (const [key, room] of Object.entries(ROOMS)) {
+    const reservations = byRoom[key] || [];
+    const isOccupiedNow = isToday && reservations.some(r => reservationContainsTime(nowTime, r));
+    const occupancyPct = Math.min(100, Math.round((occupiedMinutes(reservations) / 600) * 100));
+    const candidateSlots = HOURS.slice(0, -1).filter(slot => {
+      if (isToday && timeToMinutes(slot) < timeToMinutes(nowTime)) return false;
+      return !slotReservation(slot, reservations);
+    });
+    const nextFree = candidateSlots.slice(0, 3);
+    const nextLabel = nextFree[0] || 'Sem horário livre';
+
     html += `
-    <div class="room-card" onclick="goBook('${key}')">
-      <div class="room-card-header">
-        <div class="room-icon">${room.icon}</div>
-        <div class="room-info"><h2>${room.name}</h2><p>${room.cap}</p></div>
-        <span class="room-status-badge status-free">🟢 Livre</span>
-      </div>
-      <div class="room-card-body">
-        <p style="font-size:12px;color:var(--gray-400);">⚙️ Configure o Supabase na aba Config para ver disponibilidade em tempo real.</p>
-      </div>
-      <div class="room-card-footer">
-        <div></div>
-        <button class="btn-reserve" onclick="event.stopPropagation();goBook('${key}')">Reservar</button>
-      </div>
-    </div>`;
+      <article class="room-card" onclick="goBook('${key}')" tabindex="0" onkeydown="if(event.key==='Enter')goBook('${key}')">
+        <div class="room-visual room-visual-${key}">
+          <span class="capacity-pill">♙ ${room.capacity}</span>
+        </div>
+        <div class="room-card-header">
+          <div class="room-info">
+            <h2>${escapeHtml(room.name)}</h2>
+            <p>${escapeHtml(room.cap)}</p>
+          </div>
+          <span class="room-status-badge ${isOccupiedNow ? 'status-busy' : 'status-free'}">
+            ${isOccupiedNow ? 'Em uso' : 'Disponível'}
+          </span>
+        </div>
+        <div class="room-card-body">
+          <div class="next-availability">Próximo horário livre: <strong>${nextLabel}</strong></div>
+          <div class="slot-summary">
+            ${nextFree.length ? nextFree.map(h => `<span class="slot-chip">${h}</span>`).join('') : '<span class="slot-chip occupied">Agenda preenchida</span>'}
+          </div>
+        </div>
+        <div class="room-card-footer">
+          <div class="occupancy-bar-wrap">
+            Ocupação: ${occupancyPct}%
+            <div class="occupancy-bar"><div class="occupancy-fill" style="width:${occupancyPct}%"></div></div>
+          </div>
+          <button class="btn-reserve" onclick="event.stopPropagation();goBook('${key}')">Reservar</button>
+        </div>
+      </article>`;
   }
   grid.innerHTML = html;
+}
+
+function renderDashboardOverview(byRoom, dateStr) {
+  const all = Object.values(byRoom).flat();
+  const now = new Date();
+  const nowTime = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+  const isToday = dateStr === getTodayString();
+  const available = Object.keys(ROOMS).filter(key => {
+    const rows = byRoom[key] || [];
+    return isToday ? !rows.some(r => reservationContainsTime(nowTime, r)) : occupiedMinutes(rows) < 600;
+  }).length;
+  const totalOccupied = Object.values(byRoom).reduce((sum, rows) => sum + occupiedMinutes(rows || []), 0);
+  const occupancy = Math.round((totalOccupied / (Object.keys(ROOMS).length * 600)) * 100);
+
+  document.getElementById('overview-available').textContent = available;
+  document.getElementById('overview-today').textContent = all.length;
+  document.getElementById('overview-occupancy').textContent = `${occupancy}%`;
+  renderAgendaTimeline(byRoom);
+  renderUpcomingReservations(all, dateStr);
+}
+
+function renderAgendaTimeline(byRoom) {
+  const startDay = 7 * 60;
+  const endDay = 17 * 60;
+  const duration = endDay - startDay;
+  let html = `
+    <div class="timeline-scale">
+      <div></div>
+      <div class="timeline-hours"><span>07:00</span><span>09:00</span><span>11:00</span><span>13:00</span><span>15:00</span><span>17:00</span></div>
+    </div>`;
+
+  for (const [key, room] of Object.entries(ROOMS)) {
+    const events = (byRoom[key] || []).map(reservation => {
+      const start = Math.max(startDay, timeToMinutes(String(reservation.hora_inicio).slice(0, 5)));
+      const end = Math.min(endDay, timeToMinutes(String(reservation.hora_fim).slice(0, 5)));
+      if (end <= start) return '';
+      const left = ((start - startDay) / duration) * 100;
+      const width = ((end - start) / duration) * 100;
+      const title = escapeHtml(reservation.titulo || 'Reserva');
+      const startText = escapeHtml(String(reservation.hora_inicio).slice(0, 5));
+      const endText = escapeHtml(String(reservation.hora_fim).slice(0, 5));
+      return `<div class="timeline-event ${key}" style="left:${left}%;width:${width}%" title="${title}"><strong>${startText}–${endText}</strong>${title}</div>`;
+    }).join('');
+    html += `
+      <div class="timeline-row">
+        <div class="timeline-room"><span class="room-color" style="background:${key === 'pe' ? '#e45454' : key === 'concordia' ? '#c99a38' : '#1bb24a'}"></span>${escapeHtml(room.name)}</div>
+        <div class="timeline-track" data-room="${key}"
+          title="Duplo clique em um espaço livre para reservar"
+          ondblclick="bookFromTimeline(event,'${key}')"
+          ontouchend="handleTimelineTouch(event,'${key}')">${events}</div>
+      </div>`;
+  }
+  document.getElementById('agenda-timeline').innerHTML = html;
+}
+
+function timelineSlotFromEvent(event) {
+  const track = event.currentTarget;
+  const point = event.changedTouches && event.changedTouches[0] ? event.changedTouches[0] : event;
+  const rect = track.getBoundingClientRect();
+  const ratio = Math.max(0, Math.min(.999, (point.clientX - rect.left) / rect.width));
+  const slotCount = HOURS.length - 1;
+  const index = Math.min(slotCount - 1, Math.floor(ratio * slotCount));
+  return HOURS[index];
+}
+
+function handleTimelineTouch(event, roomKey) {
+  if (event.target.closest('.timeline-event')) {
+    showToast('Este horário já está reservado.', 'error');
+    return;
+  }
+  const slot = timelineSlotFromEvent(event);
+  const key = `${roomKey}-${slot}`;
+  const now = Date.now();
+  if (lastTimelineTap.key === key && now - lastTimelineTap.at < 650) {
+    event.preventDefault();
+    lastTimelineTap = { key: '', at: 0 };
+    bookFromTimeline(event, roomKey, slot);
+    return;
+  }
+  lastTimelineTap = { key, at: now };
+  showToast(`Toque novamente em ${slot} para criar a reserva.`, 'success');
+}
+
+async function bookFromTimeline(event, roomKey, selectedSlot) {
+  if (event.target.closest('.timeline-event')) {
+    showToast('Este horário já está reservado.', 'error');
+    return;
+  }
+  const slot = selectedSlot || timelineSlotFromEvent(event);
+  const dateStr = dateToLocalISO(selectedDate);
+  const day = new Date(dateStr + 'T12:00:00').getDay();
+  if (day === 0 || day === 6) {
+    showToast('Reservas disponíveis apenas de segunda a sexta.', 'error');
+    return;
+  }
+
+  switchTab('agendar');
+  document.getElementById('book-room').value = roomKey;
+  document.getElementById('book-date').value = dateStr;
+  await triggerTimeGrid();
+
+  const cell = document.querySelector(`.time-cell[data-hour="${slot}"]`);
+  if (!cell || cell.classList.contains('occupied') || cell.classList.contains('past')) {
+    showToast('Esse intervalo não está mais disponível. Escolha outro horário.', 'error');
+    return;
+  }
+
+  // Um clique no calendário sugere 30 minutos. O usuário pode ampliar o
+  // intervalo normalmente pelo seletor de horários antes de confirmar.
+  bookingSelection = { start: slot, end: slot };
+  updateTimeGridUI();
+  document.getElementById('time-grid-container').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  showToast(`${ROOMS[roomKey].name} · ${slot} pré-selecionado.`, 'success');
+}
+
+function renderUpcomingReservations(reservations, dateStr) {
+  const now = new Date();
+  const nowMinutes = now.getHours() * 60 + now.getMinutes();
+  const upcoming = reservations
+    .filter(r => dateStr !== getTodayString() || timeToMinutes(String(r.hora_fim).slice(0, 5)) > nowMinutes)
+    .sort((a, b) => String(a.hora_inicio).localeCompare(String(b.hora_inicio)))
+    .slice(0, 4);
+  const container = document.getElementById('upcoming-list');
+  if (!upcoming.length) {
+    container.innerHTML = '<div class="upcoming-empty">Nenhuma próxima reserva para esta data.</div>';
+    return;
+  }
+  container.innerHTML = upcoming.map(r => {
+    const room = ROOMS[r.sala] || { name: r.sala || 'Sala' };
+    return `<div class="upcoming-item">
+      <div class="upcoming-time">${escapeHtml(String(r.hora_inicio).slice(0, 5))}<span>${escapeHtml(String(r.hora_fim).slice(0, 5))}</span></div>
+      <div class="upcoming-details">
+        <strong>${escapeHtml(room.name)}</strong>
+        <p>${escapeHtml(r.titulo || 'Reserva')}</p>
+        <small>♙ ${escapeHtml(r.responsavel || 'Responsável não informado')}</small>
+      </div>
+    </div>`;
+  }).join('');
 }
 
 function goBook(roomKey) {
   switchTab('agendar');
   document.getElementById('book-room').value = roomKey;
-  const dateStr = selectedDate.toISOString().split('T')[0];
+  const dateStr = dateToLocalISO(selectedDate);
   document.getElementById('book-date').value = dateStr;
   triggerTimeGrid();
 }
@@ -1277,7 +2222,7 @@ function renderTimeGrid(container, occupied, data) {
   let html = `<div class="time-grid">`;
   for (const slot of slots) {
     const slotMins = timeToMinutes(slot);
-    const isPast = data === today && slotMins + 30 <= nowMins;
+    const isPast = data === today && slotMins < nowMins;
     const occ = occupied.find(r => {
       const s = timeToMinutes(r.hora_inicio.slice(0,5));
       const e = timeToMinutes(r.hora_fim.slice(0,5));
@@ -1369,7 +2314,41 @@ function setRecurrence(val, btn) {
 // ──────────────────────────────
 // SUBMIT BOOKING
 // ──────────────────────────────
+function clearConflictAlert() {
+  const alert = document.getElementById('booking-conflict-alert');
+  alert.classList.remove('show');
+  alert.innerHTML = '';
+}
+
+function showConflictAlert(conflicts) {
+  const alert = document.getElementById('booking-conflict-alert');
+  const preview = conflicts.slice(0, 4).map(item => {
+    const reservation = item.reservation;
+    return `<div>• ${formatDateBR(item.date)}, ${escapeHtml(String(reservation.hora_inicio).slice(0, 5))}–${escapeHtml(String(reservation.hora_fim).slice(0, 5))}: ${escapeHtml(reservation.titulo || 'Reserva existente')}</div>`;
+  }).join('');
+  const remaining = conflicts.length > 4 ? `<div>…e mais ${conflicts.length - 4} conflito(s).</div>` : '';
+  alert.innerHTML = `<strong>Este horário já está reservado.</strong>${preview}${remaining}<div style="margin-top:5px">Escolha outro horário ou ajuste a recorrência.</div>`;
+  alert.classList.add('show');
+  alert.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+async function checkReservationConflicts(sala, dates, start, end) {
+  const checks = await Promise.all(dates.map(async date => {
+    const path = `reservas?select=id,data,hora_inicio,hora_fim,titulo,responsavel,sala&` +
+      `sala=eq.${encodeURIComponent(sala)}&data=eq.${encodeURIComponent(date)}&status=eq.ativa&order=hora_inicio.asc`;
+    const { data: rows, error } = await sbFetch(path);
+    if (error) {
+      throw new Error('Não foi possível confirmar a disponibilidade. Nenhuma reserva foi criada.');
+    }
+    return (rows || [])
+      .filter(reservation => reservationOverlaps(start, end, reservation))
+      .map(reservation => ({ date, reservation }));
+  }));
+  return checks.flat();
+}
+
 async function submitBooking() {
+  clearConflictAlert();
   const sala = document.getElementById('book-room').value;
   const data = document.getElementById('book-date').value;
   const nome = document.getElementById('book-name').value.trim();
@@ -1388,10 +2367,13 @@ async function submitBooking() {
   if (currentRecurrence !== 'none' && !recFim) {
     showToast('Defina a data final para recorrência.', 'error'); return;
   }
+  if (currentRecurrence !== 'none' && recFim < data) {
+    showToast('A data final da recorrência deve ser igual ou posterior à data inicial.', 'error'); return;
+  }
 
   const btn = document.getElementById('btn-submit-booking');
   btn.disabled = true;
-  btn.innerHTML = '<span class="loading-spinner"></span>Salvando...';
+  btn.innerHTML = '<span class="loading-spinner"></span>Verificando agenda...';
 
   const endH = addHalfHour(bookingSelection.end);
   const groupId = crypto.randomUUID();
@@ -1403,10 +2385,20 @@ async function submitBooking() {
     }
 
     const dates = generateDates(data, currentRecurrence, recFim);
-    let errors = 0;
-    for (const d of dates) {
-      const payload = {
-        sala, data: d,
+    if (!dates.length) throw new Error('A recorrência não gerou nenhuma data útil.');
+
+    // Confere TODAS as ocorrências imediatamente antes do envio. A regra de
+    // sobreposição cobre início, fim, intervalo interno e intervalo envolvente.
+    const conflicts = await checkReservationConflicts(sala, dates, bookingSelection.start, endH);
+    if (conflicts.length) {
+      showConflictAlert(conflicts);
+      showToast('Reserva bloqueada: existe conflito de horário.', 'error');
+      return;
+    }
+
+    btn.innerHTML = '<span class="loading-spinner"></span>Salvando...';
+    const payloads = dates.map(date => ({
+        sala, data: date,
         hora_inicio: bookingSelection.start + ':00',
         hora_fim: endH + ':00',
         titulo, responsavel: nome,
@@ -1416,23 +2408,25 @@ async function submitBooking() {
         recorrencia_fim: recFim || null,
         grupo_recorrencia: currentRecurrence !== 'none' ? groupId : null,
         status: 'ativa'
-      };
-      const { error } = await insertReservation(payload);
-      if (error) errors++;
-    }
+    }));
+    const { error } = await insertReservations(payloads);
 
-    if (errors === 0) {
+    if (!error) {
       showToast(`Reserva criada com sucesso! ${dates.length > 1 ? dates.length + ' ocorrências.' : ''}`, 'success');
       resetBookingForm();
       await loadRoomsView();
+      await loadReservations();
+      await loadStats();
+      switchTab('salas');
     } else {
-      showToast('Erro ao salvar. Verifique o Supabase.', 'error');
+      showToast('Não foi possível salvar a reserva. Nenhuma ocorrência foi criada.', 'error');
     }
   } catch (e) {
     showToast('Erro: ' + e.message, 'error');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Confirmar Reserva';
   }
-  btn.disabled = false;
-  btn.textContent = 'Confirmar Reserva';
 }
 
 function generateDates(startDate, recurrence, endDate) {
@@ -1440,15 +2434,22 @@ function generateDates(startDate, recurrence, endDate) {
   const dates = [];
   let cur = new Date(startDate + 'T12:00:00');
   const end = new Date(endDate + 'T12:00:00');
-  const stepDays = { daily:1, weekly:7, biweekly:14, monthly:30 };
-  const step = stepDays[recurrence] || 7;
+  const stepDays = { daily:1, weekly:7, biweekly:14 };
   let limit = 200;
   while (cur <= end && limit-- > 0) {
     const day = cur.getDay();
     if (day !== 0 && day !== 6) {
-      dates.push(cur.toISOString().split('T')[0]);
+      dates.push(dateToLocalISO(cur));
     }
-    cur.setDate(cur.getDate() + step);
+    if (recurrence === 'monthly') {
+      const targetDay = cur.getDate();
+      cur.setDate(1);
+      cur.setMonth(cur.getMonth() + 1);
+      const lastDay = new Date(cur.getFullYear(), cur.getMonth() + 1, 0).getDate();
+      cur.setDate(Math.min(targetDay, lastDay));
+    } else {
+      cur.setDate(cur.getDate() + (stepDays[recurrence] || 7));
+    }
   }
   return dates;
 }
@@ -1464,6 +2465,7 @@ function resetBookingForm() {
   document.getElementById('time-grid-container').innerHTML =
     `<div style="text-align:center;color:var(--gray-400);font-size:13px;padding:16px 0;">Selecione a sala e a data para ver os horários disponíveis.</div>`;
   bookingSelection = { start: null, end: null };
+  clearConflictAlert();
   setRecurrence('none', document.querySelector('.rec-btn[data-rec="none"]'));
 }
 
