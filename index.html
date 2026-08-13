@@ -3,6 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
   <title>Reserva de Salas · ADM</title>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
@@ -1013,6 +1016,56 @@
     .new-booking-btn .plus { font-size: 24px; line-height: .7; font-weight: 300; }
 
     .workspace { padding: 20px 28px 34px; }
+    .system-notice {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0 0 18px;
+      padding: 13px 14px;
+      border: 1px solid rgba(27,178,74,.22);
+      border-left: 4px solid var(--green);
+      border-radius: 12px;
+      color: #235038;
+      background: linear-gradient(135deg, #f1fbf3 0%, #fbfdfb 70%);
+      box-shadow: 0 6px 18px rgba(25,70,43,.06);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+    .system-notice-icon {
+      width: 30px;
+      height: 30px;
+      flex: 0 0 30px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      color: white;
+      background: var(--green);
+      font-size: 15px;
+      font-weight: 750;
+    }
+    .system-notice-copy { flex: 1; min-width: 0; }
+    .system-notice-copy strong {
+      display: block;
+      margin-bottom: 1px;
+      color: var(--green-dark);
+      font-size: 13px;
+    }
+    .system-notice-close {
+      width: 30px;
+      height: 30px;
+      flex: 0 0 30px;
+      display: grid;
+      place-items: center;
+      border: 0;
+      border-radius: 8px;
+      color: #5b7263;
+      background: transparent;
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .system-notice-close:hover { color: var(--navy); background: rgba(23,25,67,.06); }
+    .system-notice[hidden] { display: none; }
     .view { display: none; padding: 0; }
     .view.active { display: block; animation: viewIn .22s ease-out; }
     @keyframes viewIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
@@ -1413,6 +1466,10 @@
       .new-booking-btn { min-width: 44px; width: 44px; height: 42px; padding: 0; }
       .new-booking-btn .button-label { display: none; }
       .workspace { padding: 16px 14px 24px; }
+      .system-notice { align-items: flex-start; gap: 10px; padding: 12px; font-size: 11px; }
+      .system-notice-icon { width: 27px; height: 27px; flex-basis: 27px; }
+      .system-notice-copy strong { font-size: 12px; }
+      .system-notice-close { width: 26px; height: 26px; flex-basis: 26px; }
       .overview-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
       .overview-card { min-height: 84px; padding: 13px; gap: 10px; }
       .overview-icon { width: 38px; height: 38px; flex-basis: 38px; font-size: 17px; }
@@ -1484,6 +1541,15 @@
     </header>
 
     <div class="workspace">
+
+<aside class="system-notice" id="system-notice" role="status" aria-live="polite">
+  <span class="system-notice-icon" aria-hidden="true">✓</span>
+  <div class="system-notice-copy">
+    <strong>Atualização concluída</strong>
+    A falha que permitia conflitos entre reservas recorrentes e avulsas foi corrigida. Agora todos os períodos são validados antes da confirmação.
+  </div>
+  <button class="system-notice-close" type="button" onclick="dismissSystemNotice()" aria-label="Fechar aviso">×</button>
+</aside>
 
 <!-- ══════════════ VIEW: SALAS ══════════════ -->
 <div class="view active" id="view-salas">
@@ -1818,7 +1884,15 @@ async function sbFetch(path, options = {}) {
     ...options.headers
   };
   try {
-    const res = await fetch(url, { ...options, headers });
+    const res = await fetch(url, {
+      cache: 'no-store',
+      ...options,
+      headers: {
+        'Cache-Control': 'no-cache, no-store, must-revalidate',
+        'Pragma': 'no-cache',
+        ...headers
+      }
+    });
     const data = res.ok ? await res.json() : null;
     const error = res.ok ? null : await res.text();
     return { data, error, status: res.status };
@@ -1829,18 +1903,17 @@ async function sbFetch(path, options = {}) {
 
 async function getReservationsByDateRoom(sala, data) {
   const { data: rows, error } = await sbFetch(
-    `reservas?sala=eq.${encodeURIComponent(sala)}&data=eq.${encodeURIComponent(data)}&status=eq.ativa&order=hora_inicio.asc`
+    `reservas?sala=eq.${encodeURIComponent(sala)}&data=eq.${encodeURIComponent(data)}&order=hora_inicio.asc`
   );
-  return error ? [] : (rows || []);
+  return error ? [] : (rows || []).filter(isActiveReservation);
 }
 
 async function getAllReservations(filter) {
   let path = 'reservas?order=data.asc,hora_inicio.asc';
   if (filter === 'today') path += `&data=eq.${getTodayString()}`;
   else if (ROOMS[filter]) path += `&sala=eq.${encodeURIComponent(filter)}`;
-  path += '&status=eq.ativa';
   const { data: rows, error } = await sbFetch(path);
-  return error ? [] : (rows || []);
+  return error ? [] : (rows || []).filter(isActiveReservation);
 }
 
 async function insertReservation(payload) {
@@ -1854,6 +1927,15 @@ async function insertReservations(payloads) {
   return await sbFetch('reservas', {
     method: 'POST',
     body: JSON.stringify(payloads)
+  });
+}
+
+async function cancelReservationsByIds(ids) {
+  const safeIds = (ids || []).filter(id => /^[a-zA-Z0-9-]+$/.test(String(id)));
+  if (!safeIds.length) return { data: [], error: null };
+  return await sbFetch(`reservas?id=in.(${safeIds.join(',')})`, {
+    method: 'PATCH',
+    body: JSON.stringify({ status: 'cancelada' })
   });
 }
 
@@ -2332,22 +2414,131 @@ function showConflictAlert(conflicts) {
   alert.scrollIntoView({ behavior: 'smooth', block: 'center' });
 }
 
+function normalizeReservationDate(value) {
+  return String(value || '').slice(0, 10);
+}
+
+function isActiveReservation(reservation) {
+  const status = String(reservation && reservation.status || '').trim().toLowerCase();
+  return status !== 'cancelada';
+}
+
+function uniqueSortedDates(dates) {
+  return [...new Set((dates || []).map(normalizeReservationDate).filter(Boolean))].sort();
+}
+
+async function getActiveReservationsForPeriod(sala, dates) {
+  const normalizedDates = uniqueSortedDates(dates);
+  if (!normalizedDates.length) return [];
+
+  const firstDate = normalizedDates[0];
+  const lastDate = normalizedDates[normalizedDates.length - 1];
+  const path = `reservas?select=*&sala=eq.${encodeURIComponent(sala)}` +
+    `&data=gte.${encodeURIComponent(firstDate)}&data=lte.${encodeURIComponent(lastDate)}` +
+    `&order=data.asc,hora_inicio.asc`;
+  const { data: rows, error } = await sbFetch(path);
+
+  if (error) {
+    throw new Error('Não foi possível confirmar a disponibilidade. Nenhuma reserva foi criada.');
+  }
+  return (rows || []).filter(isActiveReservation);
+}
+
+function findReservationConflicts(rows, dates, start, end, ignoredIds = new Set()) {
+  const intendedDates = new Set(uniqueSortedDates(dates));
+  return (rows || [])
+    .filter(reservation => !ignoredIds.has(String(reservation.id)))
+    .filter(reservation => intendedDates.has(normalizeReservationDate(reservation.data)))
+    .filter(reservation => reservationOverlaps(start, end, reservation))
+    .map(reservation => ({
+      date: normalizeReservationDate(reservation.data),
+      reservation
+    }));
+}
+
 async function checkReservationConflicts(sala, dates, start, end) {
-  const checks = await Promise.all(dates.map(async date => {
-    const path = `reservas?select=id,data,hora_inicio,hora_fim,titulo,responsavel,sala&` +
-      `sala=eq.${encodeURIComponent(sala)}&data=eq.${encodeURIComponent(date)}&status=eq.ativa&order=hora_inicio.asc`;
-    const { data: rows, error } = await sbFetch(path);
-    if (error) {
-      throw new Error('Não foi possível confirmar a disponibilidade. Nenhuma reserva foi criada.');
+  const rows = await getActiveReservationsForPeriod(sala, dates);
+  return {
+    rows,
+    conflicts: findReservationConflicts(rows, dates, start, end)
+  };
+}
+
+function reservationCreatedAt(row) {
+  const timestamp = Date.parse(row && (row.created_at || row.createdAt || row.criado_em || ''));
+  return Number.isFinite(timestamp) ? timestamp : null;
+}
+
+function reservationWinsAgainst(candidate, other, preExistingIds) {
+  const candidateId = String(candidate.id || '');
+  const otherId = String(other.id || '');
+  const candidateWasExisting = preExistingIds.has(candidateId);
+  const otherWasExisting = preExistingIds.has(otherId);
+
+  if (candidateWasExisting !== otherWasExisting) return candidateWasExisting;
+
+  const candidateCreated = reservationCreatedAt(candidate);
+  const otherCreated = reservationCreatedAt(other);
+  if (candidateCreated !== null && otherCreated !== null && candidateCreated !== otherCreated) {
+    return candidateCreated < otherCreated;
+  }
+
+  // Desempate estável para duas gravações realmente simultâneas.
+  return candidateId.localeCompare(otherId) <= 0;
+}
+
+async function waitForReservationSync(milliseconds) {
+  await new Promise(resolve => setTimeout(resolve, milliseconds));
+}
+
+async function verifyInsertedReservations(sala, dates, insertedRows, preExistingRows) {
+  const insertedIds = new Set((insertedRows || []).map(row => String(row.id)));
+  const preExistingIds = new Set((preExistingRows || []).map(row => String(row.id)));
+  if (!insertedIds.size) {
+    throw new Error('A reserva foi enviada, mas não foi possível confirmar a gravação. Atualize a agenda antes de tentar novamente.');
+  }
+
+  // Duas leituras curtas pegam inclusive outra pessoa que clicou em confirmar
+  // no mesmo instante, em outro computador ou celular.
+  for (const delay of [250, 750]) {
+    await waitForReservationSync(delay);
+    const currentRows = await getActiveReservationsForPeriod(sala, dates);
+    const insertedCurrentRows = currentRows.filter(row => insertedIds.has(String(row.id)));
+
+    for (const inserted of insertedCurrentRows) {
+      const insertedDate = normalizeReservationDate(inserted.data);
+      const competing = currentRows.filter(other =>
+        !insertedIds.has(String(other.id)) &&
+        normalizeReservationDate(other.data) === insertedDate &&
+        reservationOverlaps(
+          String(inserted.hora_inicio).slice(0, 5),
+          String(inserted.hora_fim).slice(0, 5),
+          other
+        )
+      );
+
+      const losesConflict = competing.some(other =>
+        !reservationWinsAgainst(inserted, other, preExistingIds)
+      );
+      if (losesConflict) {
+        return {
+          valid: false,
+          conflicts: competing.map(reservation => ({ date: insertedDate, reservation }))
+        };
+      }
     }
-    return (rows || [])
-      .filter(reservation => reservationOverlaps(start, end, reservation))
-      .map(reservation => ({ date, reservation }));
-  }));
-  return checks.flat();
+  }
+  return { valid: true, conflicts: [] };
 }
 
 async function submitBooking() {
+  if (navigator.locks && navigator.locks.request) {
+    return navigator.locks.request('gestao-salas-confirmar-reserva', submitBookingWithValidation);
+  }
+  return submitBookingWithValidation();
+}
+
+async function submitBookingWithValidation() {
   clearConflictAlert();
   const sala = document.getElementById('book-room').value;
   const data = document.getElementById('book-date').value;
@@ -2389,7 +2580,8 @@ async function submitBooking() {
 
     // Confere TODAS as ocorrências imediatamente antes do envio. A regra de
     // sobreposição cobre início, fim, intervalo interno e intervalo envolvente.
-    const conflicts = await checkReservationConflicts(sala, dates, bookingSelection.start, endH);
+    const availability = await checkReservationConflicts(sala, dates, bookingSelection.start, endH);
+    const conflicts = availability.conflicts;
     if (conflicts.length) {
       showConflictAlert(conflicts);
       showToast('Reserva bloqueada: existe conflito de horário.', 'error');
@@ -2409,9 +2601,31 @@ async function submitBooking() {
         grupo_recorrencia: currentRecurrence !== 'none' ? groupId : null,
         status: 'ativa'
     }));
-    const { error } = await insertReservations(payloads);
+    const { data: insertedRows, error } = await insertReservations(payloads);
 
     if (!error) {
+      const verification = await verifyInsertedReservations(
+        sala,
+        dates,
+        insertedRows || [],
+        availability.rows
+      );
+
+      if (!verification.valid) {
+        const insertedIds = (insertedRows || []).map(row => row.id);
+        const rollback = await cancelReservationsByIds(insertedIds);
+        showConflictAlert(verification.conflicts);
+        if (rollback.error) {
+          showToast('Conflito detectado. Verifique a agenda: não foi possível desfazer automaticamente.', 'error');
+        } else {
+          showToast('Outra pessoa reservou esse horário ao mesmo tempo. Sua operação foi cancelada.', 'error');
+        }
+        await triggerTimeGrid();
+        await loadRoomsView();
+        await loadReservations();
+        return;
+      }
+
       showToast(`Reserva criada com sucesso! ${dates.length > 1 ? dates.length + ' ocorrências.' : ''}`, 'success');
       resetBookingForm();
       await loadRoomsView();
@@ -2729,6 +2943,10 @@ function openModal(id) {
 }
 function closeModal(id) {
   document.getElementById(id).classList.remove('open');
+}
+function dismissSystemNotice() {
+  const notice = document.getElementById('system-notice');
+  if (notice) notice.hidden = true;
 }
 document.querySelectorAll('.modal-overlay').forEach(o => {
   o.addEventListener('click', e => { if (e.target === o) o.classList.remove('open'); });
